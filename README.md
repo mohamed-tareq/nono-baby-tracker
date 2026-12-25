@@ -30,10 +30,13 @@
 المشروع معمول بـ Vanilla HTML / CSS / JavaScript — يعني مش محتاج `npm install` ولا أي إعدادات معقدة:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/nono-baby-tracker.git
+git clone https://github.com/mohamed-tareq/nono-baby-tracker.git
 cd nono-baby-tracker
 python3 -m http.server 8080
 ```
+
+**الرابط المباشر للتطبيق (Live PWA):**
+https://mohamed-tareq.github.io/nono-baby-tracker/
 
 وافتح `http://localhost:8080` في المتصفح (أو افتح `index.html` مباشرة).
 
