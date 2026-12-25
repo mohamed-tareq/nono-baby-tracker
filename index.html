@@ -34,6 +34,13 @@
       </div>
 
       <div class="header-actions">
+        <button id="openGuideBtn" class="icon-btn" title="نصايح وطريقة الاستخدام" aria-label="نصايح وطريقة الاستخدام">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+        </button>
         <button id="shareSummaryBtn" class="icon-btn" title="ملخص للدكتور (واتساب)" aria-label="مشاركة ملخص اليوم للدكتور">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
@@ -147,9 +154,13 @@
           </div>
 
           <div class="timer-controls">
-            <button id="btnPauseFeed" class="btn btn-secondary" disabled>إيقاف مؤقت</button>
-            <button id="btnSaveFeed" class="btn btn-primary" disabled>حفظ الرضعة</button>
-            <button id="btnResetFeed" class="btn btn-ghost" disabled>إلغاء</button>
+            <button id="btnPauseFeed" class="btn btn-secondary" type="button" disabled>إيقاف مؤقت</button>
+            <button id="btnSaveFeed" class="btn btn-primary" type="button" disabled>حفظ الرضعة</button>
+            <button id="btnResetFeed" class="btn btn-ghost" type="button" disabled>إلغاء</button>
+          </div>
+
+          <div class="card-inline-action">
+            <button id="homeAddPastBtn" class="btn btn-secondary btn-sm btn-block" type="button">＋ نسيتي تسجلي رضعة أو فيتامين فات؟ أضف سجل سابق</button>
           </div>
         </div>
 
@@ -214,7 +225,13 @@
 
         <!-- Quick Daily Tip -->
         <div class="card tip-highlight-card">
-          <div class="tip-badge">نصيحة عالسريع</div>
+          <div class="tip-card-top">
+            <div class="tip-badge">نصيحة عالسريع</div>
+            <div class="tip-quick-actions">
+              <button id="nextQuickTipBtn" class="chip-btn" type="button">نصيحة تانية</button>
+              <button id="openTipsPopupBtn" class="chip-btn" type="button">اعرف أكتر</button>
+            </div>
+          </div>
           <p id="dailyQuickTip" class="tip-text"></p>
         </div>
       </section>
@@ -222,9 +239,12 @@
       <!-- TIMELINE VIEW -->
       <section id="view-timeline" class="view" aria-label="سجل اليوميات">
         <div class="section-header">
-          <div>
-            <h2>سجل النونو</h2>
-            <p class="section-sub">كل الرضعات والنوم والحفاضات بالترتيب الزمني</p>
+          <div class="section-header-top">
+            <div>
+              <h2>سجل النونو <span id="timelineCountBadge" class="count-badge tabular">0</span></h2>
+              <p class="section-sub">كل الرضعات والنوم والحفاضات بالترتيب الزمني</p>
+            </div>
+            <button id="timelineAddPastBtn" class="btn btn-primary btn-sm" type="button">＋ إضافة سجل سابق</button>
           </div>
           <div class="filter-row">
             <select id="timelineDateFilter" class="select-input" aria-label="تصفية حسب اليوم">
@@ -251,9 +271,12 @@
       <!-- GROWTH & HEALTH VIEW -->
       <section id="view-growth" class="view" aria-label="النمو والفيتامينات والصحة">
         <div class="section-header">
-          <div>
-            <h2>النمو والصحة</h2>
-            <p class="section-sub">تابع الوزن والطول، الفيتامينات اليومية (زي فيدروب)، والحرارة</p>
+          <div class="section-header-top">
+            <div>
+              <h2>النمو والصحة</h2>
+              <p class="section-sub">تابع الوزن والطول، الفيتامينات اليومية (زي فيدروب)، والحرارة</p>
+            </div>
+            <button id="growthAddPastMedBtn" class="btn btn-secondary btn-sm" type="button">＋ دواء بوقت سابق</button>
           </div>
         </div>
 
@@ -264,23 +287,27 @@
             <span class="card-hint-inline">ضغطة واحدة لتسجيل المعاد</span>
           </div>
           <div class="meds-grid">
-            <button class="med-btn" data-med="فيتامين د (فيدروب - 4 نقط)">
+            <button class="med-btn" type="button" data-med="فيتامين د (فيدروب - 4 نقط)">
               <span>☀️</span>
               <span>فيدروب (فيتامين د)</span>
             </button>
-            <button class="med-btn" data-med="نقط مغص / غازات">
+            <button class="med-btn" type="button" data-med="نقط مغص / غازات">
               <span>🌿</span>
               <span>نقط مغص</span>
             </button>
-            <button class="med-btn" data-med="محلول ملح للأنف">
+            <button class="med-btn" type="button" data-med="محلول ملح للأنف">
               <span>🌬️</span>
               <span>بخاخ أنف</span>
             </button>
-            <button class="med-btn" data-med="فيتامين حديد">
+            <button class="med-btn" type="button" data-med="فيتامين حديد">
               <span>🩸</span>
               <span>نقط حديد</span>
             </button>
           </div>
+          <form id="customMedForm" class="custom-med-row">
+            <input type="text" id="customMedInput" placeholder="أو اكتب اسم دواء/فيتامين تاني (مثال: سيتال، مضاد حيوي)..." />
+            <button type="submit" class="btn btn-secondary btn-sm">سجّل الآن</button>
+          </form>
         </div>
 
         <!-- Growth Form -->
@@ -325,19 +352,22 @@
       <!-- TIPS VIEW -->
       <section id="view-tips" class="view" aria-label="نصايح للأهل الجداد">
         <div class="section-header">
-          <div>
-            <h2>نصايح من القلب للأهل الجداد</h2>
-            <p class="section-sub">كلام عملي وبسيط بالمصري عشان تطمئنوا في أول رحلتكم</p>
+          <div class="section-header-top">
+            <div>
+              <h2>نصايح من القلب للأهل الجداد</h2>
+              <p class="section-sub">كلام عملي وبسيط بالمصري عشان تطمئنوا في أول رحلتكم</p>
+            </div>
+            <button id="tipsShowGuideBtn" class="btn btn-secondary btn-sm" type="button">💡 شرح التطبيق</button>
           </div>
         </div>
 
         <div class="tips-filter-bar" id="tipsCategoryBar">
-          <button class="chip active" data-tipcat="all">الكل</button>
-          <button class="chip" data-tipcat="feeding">الرضاعة</button>
-          <button class="chip" data-tipcat="sleep">النوم</button>
-          <button class="chip" data-tipcat="diaper">الحفاضات والمغص</button>
-          <button class="chip" data-tipcat="parents">للمامي والبابي</button>
-          <button class="chip" data-tipcat="safety">إمتى للدكتور؟</button>
+          <button class="chip active" type="button" data-tipcat="all">الكل</button>
+          <button class="chip" type="button" data-tipcat="feeding">الرضاعة</button>
+          <button class="chip" type="button" data-tipcat="sleep">النوم</button>
+          <button class="chip" type="button" data-tipcat="diaper">الحفاضات والمغص</button>
+          <button class="chip" type="button" data-tipcat="parents">للمامي والبابي</button>
+          <button class="chip" type="button" data-tipcat="safety">إمتى للدكتور؟</button>
         </div>
 
         <div id="tipsGrid" class="tips-grid">
@@ -384,23 +414,24 @@
           <h2>نسخة احتياطية واسترجاع</h2>
           <p class="card-hint">عشان تطمئن، تقدر تنزل نسخة من سجل البيبي كملف JSON في أي وقت، أو ترفعها على موبايل تاني.</p>
           <div class="backup-actions">
-            <button id="exportJsonBtn" class="btn btn-secondary">تحميل نسخة احتياطية</button>
+            <button id="exportJsonBtn" class="btn btn-secondary" type="button">تحميل نسخة احتياطية</button>
             <label class="btn btn-secondary file-label">
               استرجاع من ملف
               <input type="file" id="importJsonInput" accept=".json" hidden />
             </label>
-            <button id="loadDemoDataBtn" class="btn btn-ghost">إضافة بيانات تجريبية</button>
+            <button id="loadDemoDataBtn" class="btn btn-ghost" type="button">إضافة بيانات تجريبية</button>
           </div>
         </div>
 
         <div class="card danger-zone">
           <h2>مسح البيانات</h2>
           <p class="card-hint">هيتم مسح كل السجلات من المتصفح ده نهائياً.</p>
-          <button id="clearAllDataBtn" class="btn btn-danger">مسح كل البيانات</button>
+          <button id="clearAllDataBtn" class="btn btn-danger" type="button">مسح كل البيانات</button>
         </div>
 
         <footer class="app-footer">
           <p><strong>نونو</strong> مشروع مفتوح المصدر برخصة MIT — معمول بحب لكل أم وأب جداد في مصر والعالم العربي.</p>
+          <p class="creator-credit">فكرة وتطوير: <strong id="creatorNameText">[اسمك هنا]</strong> 🤍</p>
           <p class="disclaimer">ملاحظة مهمة: التطبيق أداة متابعة يومية فقط ومش بديل أبداً عن استشارة طبيب الأطفال.</p>
         </footer>
       </section>
@@ -408,44 +439,269 @@
 
     <!-- Mobile Bottom Navigation -->
     <nav class="bottom-nav" aria-label="التنقل السفلي">
-      <button class="bottom-tab active" data-view="home">
+      <button class="bottom-tab active" type="button" data-view="home">
         <span class="bt-icon">🏠</span>
         <span>الرئيسية</span>
       </button>
-      <button class="bottom-tab" data-view="timeline">
+      <button class="bottom-tab" type="button" data-view="timeline">
         <span class="bt-icon">📋</span>
         <span>السجل</span>
       </button>
-      <button class="bottom-tab" data-view="growth">
+      <button class="bottom-tab" type="button" data-view="growth">
         <span class="bt-icon">📈</span>
         <span>الصحة</span>
       </button>
-      <button class="bottom-tab" data-view="tips">
+      <button class="bottom-tab" type="button" data-view="tips">
         <span class="bt-icon">💡</span>
         <span>نصايح</span>
       </button>
-      <button class="bottom-tab" data-view="settings">
+      <button class="bottom-tab" type="button" data-view="settings">
         <span class="bt-icon">⚙️</span>
         <span>الإعدادات</span>
       </button>
     </nav>
   </div>
 
-  <!-- Toast notification -->
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <!-- Toast notification (supports Undo button for deletes) -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="toastUndoBtn" class="toast-undo hidden" type="button">تراجع</button>
+  </div>
+
+  <!-- Add Previous / Manual Entry Modal -->
+  <div id="pastEntryModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pastEntryTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="pastEntryTitle">إضافة سجل سابق</h3>
+        <button id="closePastModal" class="icon-btn" type="button" aria-label="إغلاق">✕</button>
+      </div>
+      <p class="card-hint">نسيتي تسجلي رضعة، نومة، حفاضة أو فيتامين في وقتها؟ أضفيها دلوقتي بالمعاد الصح.</p>
+
+      <form id="pastEntryForm" class="modal-form">
+        <div class="form-grid">
+          <div class="field">
+            <label for="pastTypeSelect">نوع السجل</label>
+            <select id="pastTypeSelect" class="select-input">
+              <option value="breast">رضاعة طبيعي</option>
+              <option value="bottle">ببرونة / شفط حليب</option>
+              <option value="sleep">نوم</option>
+              <option value="diaper">حفاضة</option>
+              <option value="med">فيتامين / دواء</option>
+              <option value="measure">قياس (وزن / حرارة)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pastDateTime">التاريخ والوقت</label>
+            <input type="datetime-local" id="pastDateTime" required />
+          </div>
+        </div>
+
+        <!-- Breastfeeding fields -->
+        <div id="pastFieldsBreast" class="past-type-fields">
+          <div class="form-grid">
+            <div class="field">
+              <label for="pastRightMin">مدة اليمين (دقيقة)</label>
+              <input type="number" id="pastRightMin" min="0" max="120" value="10" />
+            </div>
+            <div class="field">
+              <label for="pastLeftMin">مدة الشمال (دقيقة)</label>
+              <input type="number" id="pastLeftMin" min="0" max="120" value="10" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="pastLastSide">آخر جنب رضع منه</label>
+            <select id="pastLastSide" class="select-input">
+              <option value="left">الشمال (المرة الجاية يمين)</option>
+              <option value="right">اليمين (المرة الجاية شمال)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Bottle fields -->
+        <div id="pastFieldsBottle" class="past-type-fields hidden">
+          <div class="form-grid">
+            <div class="field">
+              <label for="pastBottleType">النوع</label>
+              <select id="pastBottleType" class="select-input">
+                <option value="formula">صناعي</option>
+                <option value="expressed">طبيعي مشفوط</option>
+                <option value="pump">شفط بس</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pastBottleMl">الكمية (مل)</label>
+              <input type="number" id="pastBottleMl" min="5" max="350" step="5" value="60" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Sleep fields -->
+        <div id="pastFieldsSleep" class="past-type-fields hidden">
+          <div class="field">
+            <label for="pastSleepMin">مدة النوم (بالدقائق)</label>
+            <input type="number" id="pastSleepMin" min="5" max="960" step="5" value="60" />
+            <span class="field-hint">ملاحظة: الوقت اللي فوق هو وقت ما صحى النونو.</span>
+          </div>
+        </div>
+
+        <!-- Diaper fields -->
+        <div id="pastFieldsDiaper" class="past-type-fields hidden">
+          <div class="field">
+            <label for="pastDiaperKind">حالة الحفاضة</label>
+            <select id="pastDiaperKind" class="select-input">
+              <option value="wet">💧 مبلولة</option>
+              <option value="dirty">💩 كاكا</option>
+              <option value="both">✨ الاتنين (مبلولة وكاكا)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Medication / Vitamin fields -->
+        <div id="pastFieldsMed" class="past-type-fields hidden">
+          <div class="quick-med-chips" id="pastMedQuickChips">
+            <button type="button" class="chip" data-pickmed="فيتامين د (فيدروب - 4 نقط)">فيدروب</button>
+            <button type="button" class="chip" data-pickmed="نقط مغص / غازات">نقط مغص</button>
+            <button type="button" class="chip" data-pickmed="محلول ملح للأنف">بخاخ أنف</button>
+            <button type="button" class="chip" data-pickmed="فيتامين حديد">حديد</button>
+            <button type="button" class="chip" data-pickmed="خافض حرارة (سيتال)">سيتال</button>
+          </div>
+          <div class="field">
+            <label for="pastMedName">اسم الدواء أو الفيتامين</label>
+            <input type="text" id="pastMedName" placeholder="مثال: فيتامين د (فيدروب - 4 نقط)" />
+          </div>
+        </div>
+
+        <!-- Measurement fields -->
+        <div id="pastFieldsMeasure" class="past-type-fields hidden">
+          <div class="form-grid">
+            <div class="field">
+              <label for="pastWeight">الوزن (كجم)</label>
+              <input type="number" id="pastWeight" step="0.01" min="0.5" max="25" placeholder="مثال: 3.45" />
+            </div>
+            <div class="field">
+              <label for="pastHeight">الطول (سم)</label>
+              <input type="number" id="pastHeight" step="0.5" min="30" max="120" placeholder="مثال: 51" />
+            </div>
+            <div class="field">
+              <label for="pastHead">محيط الرأس (سم)</label>
+              <input type="number" id="pastHead" step="0.1" min="25" max="60" placeholder="مثال: 35.5" />
+            </div>
+            <div class="field">
+              <label for="pastTemp">الحرارة (°C)</label>
+              <input type="number" id="pastTemp" step="0.1" min="34" max="42" placeholder="مثال: 36.8" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="pastNote">ملاحظة (اختياري)</label>
+            <input type="text" id="pastNote" placeholder="مثال: كشف عند الدكتور..." />
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancelPastModalBtn" class="btn btn-secondary">إلغاء</button>
+          <button type="submit" class="btn btn-primary">حفظ السجل</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Pop-up Tips & App Guide Modal -->
+  <div id="guideModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
+    <div class="modal-card modal-guide">
+      <div class="modal-head">
+        <h3 id="guideModalTitle">أهلاً بيكم في نونو 👶</h3>
+        <button id="closeGuideModal" class="icon-btn" type="button" aria-label="إغلاق">✕</button>
+      </div>
+
+      <div class="guide-tabs" role="tablist">
+        <button type="button" class="seg-btn active" data-guidetab="app">إزاي تستخدم التطبيق</button>
+        <button type="button" class="seg-btn" data-guidetab="baby">نصايح للبيبي</button>
+      </div>
+
+      <div id="guidePanelApp" class="guide-panel">
+        <div class="guide-item">
+          <span class="guide-icon">🤱</span>
+          <div>
+            <strong>مؤقت الرضاعة الذكي</strong>
+            <p>اضغط على اليمين أو الشمال وقت الرضاعة — نونو بيحسب كل جنب لوحده وبيفكّرك المرة الجاية تبدئي منين، حتى لو الشاشة قفلت.</p>
+          </div>
+        </div>
+        <div class="guide-item">
+          <span class="guide-icon">＋</span>
+          <div>
+            <strong>نسيتي تسجلي حاجة فاتت؟</strong>
+            <p>استخدم زرار <strong>"إضافة سجل سابق"</strong> في الرئيسية أو السجل عشان تضيفي رضعة، نومة، حفاضة، أو فيتامين بوقتها وتاريخها الصح.</p>
+          </div>
+        </div>
+        <div class="guide-item">
+          <span class="guide-icon">🌙</span>
+          <div>
+            <strong>وضع الليل للرضاعة (3 الفجر)</strong>
+            <p>أيقونة الهلال فوق بتقلب الألوان لدافية وهادية عشان متتعبيش عينيكم ومتصحّيش النونو بالليل.</p>
+          </div>
+        </div>
+        <div class="guide-item">
+          <span class="guide-icon">📲</span>
+          <div>
+            <strong>ملخص جاهز للدكتور</strong>
+            <p>أيقونة المشاركة فوق بتجمع يوم البيبي كله في رسالة مرتبة جاهزة تنسخيها وتبعتيها لدكتور الأطفال على واتساب.</p>
+          </div>
+        </div>
+        <div class="guide-item">
+          <span class="guide-icon">↩️</span>
+          <div>
+            <strong>غلطتي في تسجيل حاجة؟</strong>
+            <p>اضغطي على علامة المسح 🗑️ في السجل أو الصحة — هيتمسح فوراً مع زرار <strong>"تراجع"</strong> لو حبيتي ترجعيه.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="guidePanelBaby" class="guide-panel hidden">
+        <div class="popup-tip-spotlight" id="popupTipSpotlight">
+          <div class="popup-tip-icon" id="popupTipIcon">🤱</div>
+          <h4 id="popupTipTitle"></h4>
+          <p id="popupTipBody"></p>
+        </div>
+        <div class="popup-tip-nav">
+          <button type="button" id="popupPrevTipBtn" class="btn btn-secondary btn-sm">السابقة</button>
+          <span id="popupTipCounter" class="card-hint-inline tabular">1 / 14</span>
+          <button type="button" id="popupNextTipBtn" class="btn btn-primary btn-sm">نصيحة تانية</button>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="guideGotItBtn" class="btn btn-primary btn-block" type="button">تمام، يلا نبدأ!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirm Modal (replaces window.confirm so it works everywhere) -->
+  <div id="confirmModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-card modal-confirm">
+      <div class="modal-head">
+        <h3 id="confirmModalTitle">تأكيد</h3>
+        <button id="closeConfirmModal" class="icon-btn" type="button" aria-label="إغلاق">✕</button>
+      </div>
+      <p id="confirmModalMessage" class="card-hint"></p>
+      <div class="modal-actions">
+        <button id="confirmCancelBtn" class="btn btn-secondary" type="button">إلغاء</button>
+        <button id="confirmOkBtn" class="btn btn-danger" type="button">تأكيد المسح</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Summary Share Modal -->
   <div id="shareModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
     <div class="modal-card">
       <div class="modal-head">
         <h3 id="shareModalTitle">ملخص اليوم للدكتور</h3>
-        <button id="closeShareModal" class="icon-btn" aria-label="إغلاق">✕</button>
+        <button id="closeShareModal" class="icon-btn" type="button" aria-label="إغلاق">✕</button>
       </div>
       <p class="card-hint">انسخ الرسالة دي وابعتها للدكتور أو لبابا/ماما على واتساب:</p>
       <textarea id="shareSummaryText" class="summary-textarea" readonly rows="10"></textarea>
       <div class="modal-actions">
-        <button id="copySummaryBtn" class="btn btn-primary">نسخ الملخص</button>
-        <button id="closeShareModalBtn" class="btn btn-secondary">تمام</button>
+        <button id="copySummaryBtn" class="btn btn-primary" type="button">نسخ الملخص</button>
+        <button id="closeShareModalBtn" class="btn btn-secondary" type="button">تمام</button>
       </div>
     </div>
   </div>

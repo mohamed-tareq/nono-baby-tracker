@@ -1172,3 +1172,270 @@ input:focus,
     bottom: 24px;
   }
 }
+
+/* ===== Enhancements: Manual Entry, Pop-up Guide, Undo Toast, Creator Credit ===== */
+.btn-sm {
+  padding: 8px 13px;
+  font-size: 0.84rem;
+  border-radius: 11px;
+}
+
+.card-inline-action {
+  margin-top: 10px;
+}
+
+.section-header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.count-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--primary-soft);
+  color: var(--primary);
+  padding: 2px 9px;
+  border-radius: 999px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.tip-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.tip-card-top .tip-badge {
+  margin-bottom: 0;
+}
+
+.tip-quick-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.chip-btn {
+  border: 1px solid rgba(217, 126, 98, 0.35);
+  background: var(--surface);
+  color: var(--accent);
+  font-family: var(--font);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.chip-btn:hover {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+.custom-med-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.growth-row-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.creator-credit {
+  color: var(--ink);
+  font-size: 0.86rem;
+}
+
+/* Toast with Undo */
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast.show {
+  pointer-events: auto;
+}
+
+.toast-undo {
+  border: none;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-family: var(--font);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.toast-undo:hover {
+  opacity: 0.92;
+}
+
+/* Modals scroll nicely on small screens */
+.modal-card {
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.past-type-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  background: var(--surface-soft);
+  border-radius: 14px;
+  border: 1px solid var(--border);
+}
+
+.past-type-fields input,
+.past-type-fields select {
+  background: var(--surface);
+}
+
+.field-hint {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.quick-med-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+input[type="datetime-local"] {
+  font-family: var(--font);
+  font-size: 0.88rem;
+  color: var(--ink);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 9px 12px;
+  outline: none;
+  width: 100%;
+  direction: ltr;
+}
+
+input[type="datetime-local"]:focus {
+  border-color: var(--primary);
+}
+
+/* Guide / Pop-up Tips Modal */
+.modal-guide {
+  max-width: 500px;
+}
+
+.guide-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--surface-soft);
+  border-radius: 12px;
+  padding: 4px;
+  gap: 4px;
+  margin: 10px 0 14px;
+}
+
+.guide-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.guide-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--surface-soft);
+  border-radius: 14px;
+  padding: 11px 13px;
+}
+
+.guide-icon {
+  font-size: 1.35rem;
+  line-height: 1.2;
+  flex-shrink: 0;
+}
+
+.guide-item strong {
+  display: block;
+  font-size: 0.92rem;
+  margin-bottom: 2px;
+}
+
+.guide-item p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.popup-tip-spotlight {
+  background: var(--accent-soft);
+  border: 1px solid rgba(217, 126, 98, 0.28);
+  border-radius: 16px;
+  padding: 18px;
+  text-align: center;
+}
+
+.popup-tip-spotlight.safety {
+  background: var(--danger-soft);
+  border-color: rgba(192, 86, 75, 0.3);
+}
+
+.popup-tip-icon {
+  font-size: 2rem;
+  margin-bottom: 6px;
+}
+
+.popup-tip-spotlight h4 {
+  margin: 0 0 8px;
+  font-size: 1.02rem;
+  font-weight: 800;
+}
+
+.popup-tip-spotlight p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink);
+  line-height: 1.65;
+}
+
+.popup-tip-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.modal-confirm {
+  max-width: 390px;
+}
+
+.modal-confirm p {
+  margin: 6px 0 16px;
+  font-size: 0.92rem;
+}
