@@ -4,9 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="description" content="نونو — تطبيق عربي مجاني ومفتوح المصدر بلمسة مصرية دافية لمتابعة رضاعة، نوم، حفاضات، وزن، وصحة البيبي وحديثي الولادة." />
+  <meta name="author" content="Dr. Mohamed Tareq - Pediatric Oncologist" />
   <meta name="theme-color" content="#FBF8F3" id="metaThemeColor" />
   <title>نونو | رفيقك اليومي مع البيبي</title>
   <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="نونو" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -431,7 +438,7 @@
 
         <footer class="app-footer">
           <p><strong>نونو</strong> مشروع مفتوح المصدر برخصة MIT — معمول بحب لكل أم وأب جداد في مصر والعالم العربي.</p>
-          <p class="creator-credit">فكرة وتطوير: <strong id="creatorNameText">[اسمك هنا]</strong> 🤍</p>
+          <p class="creator-credit">فكرة وتطوير: <strong id="creatorNameText">Dr. Mohamed Tareq</strong><br /><span class="creator-role">Pediatric Oncologist • د. محمد طارق</span></p>
           <p class="disclaimer">ملاحظة مهمة: التطبيق أداة متابعة يومية فقط ومش بديل أبداً عن استشارة طبيب الأطفال.</p>
         </footer>
       </section>
@@ -470,7 +477,7 @@
 
   <!-- Add Previous / Manual Entry Modal -->
   <div id="pastEntryModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pastEntryTitle">
-    <div class="modal-card">
+    <div class="modal-card modal-wide">
       <div class="modal-head">
         <h3 id="pastEntryTitle">إضافة سجل سابق</h3>
         <button id="closePastModal" class="icon-btn" type="button" aria-label="إغلاق">✕</button>
@@ -669,6 +676,8 @@
         </div>
       </div>
 
+      <p class="guide-creator">فكرة وتطوير: <strong>Dr. Mohamed Tareq</strong> — Pediatric Oncologist</p>
+
       <div class="modal-actions">
         <button id="guideGotItBtn" class="btn btn-primary btn-block" type="button">تمام، يلا نبدأ!</button>
       </div>
@@ -692,7 +701,7 @@
 
   <!-- Summary Share Modal -->
   <div id="shareModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
-    <div class="modal-card">
+    <div class="modal-card modal-wide">
       <div class="modal-head">
         <h3 id="shareModalTitle">ملخص اليوم للدكتور</h3>
         <button id="closeShareModal" class="icon-btn" type="button" aria-label="إغلاق">✕</button>

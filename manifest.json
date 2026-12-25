@@ -1,12 +1,33 @@
 {
   "name": "نونو — متابعة البيبي وحديثي الولادة",
   "short_name": "نونو",
-  "description": "تطبيق عربي مجاني ومفتوح المصدر بلمسة مصرية دافية لمتابعة رضاعة، نوم، حفاضات، وزن، وصحة البيبي.",
+  "description": "تطبيق عربي مجاني ومفتوح المصدر بلمسة مصرية دافية لمتابعة رضاعة، نوم، حفاضات، وزن، وصحة البيبي — تطوير Dr. Mohamed Tareq.",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "dir": "rtl",
   "lang": "ar",
   "background_color": "#FBF8F3",
   "theme_color": "#4E7A66",
-  "icons": []
+  "categories": ["health", "lifestyle", "parenting"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
 }
