@@ -1588,3 +1588,50 @@ input[type="datetime-local"]:focus {
     min-height: 190px;
   }
 }
+
+/* ===== In-App PWA Install Prompt Banner ===== */
+.install-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--primary-soft);
+  border: 1px solid rgba(78, 122, 102, 0.28);
+  border-radius: var(--radius-md);
+  padding: 13px 16px;
+  margin-bottom: 14px;
+  animation: fadeIn 0.25s ease;
+}
+
+.install-banner-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 210px;
+}
+
+.install-banner-icon {
+  font-size: 1.55rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.install-banner-content strong {
+  display: block;
+  font-size: 0.94rem;
+  color: var(--ink);
+}
+
+.install-banner-content p {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.install-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}

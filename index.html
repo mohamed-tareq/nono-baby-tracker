@@ -74,6 +74,21 @@
       </div>
     </header>
 
+    <!-- In-App PWA Install Banner (auto-shown when installable) -->
+    <div id="installBanner" class="install-banner hidden" role="region" aria-label="تثبيت التطبيق">
+      <div class="install-banner-content">
+        <span class="install-banner-icon" aria-hidden="true">📲</span>
+        <div>
+          <strong>نزّل «نونو» على موبايلك</strong>
+          <p id="installBannerText">افتحه في ثانية بضغطة واحدة — ويشتغل أوفلاين من غير نت!</p>
+        </div>
+      </div>
+      <div class="install-banner-actions">
+        <button id="installAppBtn" class="btn btn-primary btn-sm" type="button">تثبيت التطبيق</button>
+        <button id="dismissInstallBtn" class="btn btn-ghost btn-sm" type="button" aria-label="لاحقاً">لاحقاً</button>
+      </div>
+    </div>
+
     <!-- Desktop Tabs -->
     <nav class="desktop-nav" aria-label="التنقل الرئيسي">
       <button class="nav-tab active" data-view="home">الرئيسية</button>
@@ -218,8 +233,9 @@
             <div class="segmented-control" role="group" aria-label="نوع الببرونة">
               <button type="button" class="seg-btn active" data-btype="formula">صناعي</button>
               <button type="button" class="seg-btn" data-btype="expressed">طبيعي مشفوط</button>
-              <button type="button" class="seg-btn" data-btype="pump">شفط بس</button>
+              <button type="button" class="seg-btn" data-btype="pump">شفط (تخزين)</button>
             </div>
+            <p class="field-hint" id="bottleTypeHint">الرضعة الصناعي والطبيعي المشفوط بيتحسبوا ضمن رضعات البيبي.</p>
             <div class="bottle-input-row">
               <div class="input-with-unit">
                 <input type="number" id="bottleAmount" min="10" max="350" step="5" value="60" aria-label="الكمية بالملي" required />
@@ -532,7 +548,7 @@
               <select id="pastBottleType" class="select-input">
                 <option value="formula">صناعي</option>
                 <option value="expressed">طبيعي مشفوط</option>
-                <option value="pump">شفط بس</option>
+                <option value="pump">شفط (تخزين)</option>
               </select>
             </div>
             <div class="field">

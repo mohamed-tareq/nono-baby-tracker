@@ -746,6 +746,19 @@
     $$('.seg-btn[data-btype]').forEach((b) => {
       b.classList.toggle('active', b.dataset.btype === state.selectedBottleType);
     });
+    updateBottleTypeHint();
+  }
+
+  function updateBottleTypeHint() {
+    const el = $('#bottleTypeHint');
+    if (!el) return;
+    if (state.selectedBottleType === 'pump') {
+      el.textContent = 'لتسجيل كمية اللبن اللي شفطتيه وتخزنيه (مش بيتحسب ضمن رضعات البيبي اليومية).';
+    } else if (state.selectedBottleType === 'expressed') {
+      el.textContent = 'البيبي شرب حليب طبيعي مشفوط في الببرونة — بيتحسب ضمن رضعات النهاردة.';
+    } else {
+      el.textContent = 'رضعة لبن صناعي — بتتحسب ضمن رضعات النهاردة.';
+    }
   }
 
   function renderTimers() {
@@ -933,7 +946,7 @@
               ? 'رضعة صناعي'
               : e.bottleType === 'expressed'
               ? 'طبيعي مشفوط'
-              : 'شفط حليب';
+              : 'شفط حليب (تخزين)';
           title = `${label} — ${e.amountMl} مل`;
           meta = 'كمية مسجلة';
         } else if (e.type === 'sleep') {
@@ -1222,6 +1235,7 @@
       btn.addEventListener('click', () => {
         state.selectedBottleType = btn.dataset.btype;
         $$('.seg-btn[data-btype]').forEach((b) => b.classList.toggle('active', b === btn));
+        updateBottleTypeHint();
         saveState();
       });
     });
@@ -1351,12 +1365,93 @@
     });
   }
 
+  // Automatic In-App PWA Install Prompt
+  let deferredInstallPrompt = null;
+
+  function isStandaloneMode() {
+    return (
+      window.matchMedia('(display-mode: standalone)').matches ||
+      window.navigator.standalone === true
+    );
+  }
+
+  function isIosSafari() {
+    const ua = window.navigator.userAgent;
+    const isIos = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+    const isSafari = /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS/.test(ua);
+    return isIos && isSafari;
+  }
+
+  function initInstallPrompt() {
+    const banner = $('#installBanner');
+    const text = $('#installBannerText');
+    const installBtn = $('#installAppBtn');
+    const dismissBtn = $('#dismissInstallBtn');
+    if (!banner || isStandaloneMode()) return;
+
+    const DISMISS_KEY = 'nono_install_dismissed_at';
+    try {
+      const dismissedAt = Number(localStorage.getItem(DISMISS_KEY) || 0);
+      // Respect "لاحقاً" for 24 hours
+      if (dismissedAt && Date.now() - dismissedAt < 24 * 3600 * 1000) return;
+    } catch {}
+
+    const showBanner = (mode) => {
+      if (isStandaloneMode()) return;
+      if (mode === 'ios') {
+        text.textContent = 'على الآيفون: اضغط زرار المشاركة ⬆️ تحت وبعدين «Add to Home Screen».';
+        installBtn.classList.add('hidden');
+      } else {
+        text.textContent = 'افتحه في ثانية بضغطة واحدة — ويشتغل أوفلاين من غير نت!';
+        installBtn.classList.remove('hidden');
+      }
+      banner.classList.remove('hidden');
+    };
+
+    // Android / Chrome / Edge native install prompt capture
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      showBanner('native');
+    });
+
+    installBtn.addEventListener('click', async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      banner.classList.add('hidden');
+      if (outcome === 'accepted') {
+        showToast('تم تثبيت «نونو» على موبايلك 🎉');
+      }
+    });
+
+    dismissBtn.addEventListener('click', () => {
+      banner.classList.add('hidden');
+      try {
+        localStorage.setItem(DISMISS_KEY, String(Date.now()));
+      } catch {}
+    });
+
+    window.addEventListener('appinstalled', () => {
+      banner.classList.add('hidden');
+      deferredInstallPrompt = null;
+      showToast('نورت شاشتك الرئيسية يا نونو 🤍');
+    });
+
+    // iOS Safari doesn't fire beforeinstallprompt, so show quick guide automatically
+    if (isIosSafari()) {
+      setTimeout(() => showBanner('ios'), 900);
+    }
+  }
+
   // Init
   function init() {
     renderDailyTip();
     renderAll();
     renderTips();
     bindEvents();
+    initInstallPrompt();
 
     // Show welcome pop-up tips & app guide once for new visitors
     try {
