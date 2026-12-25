@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="نونو — تطبيق عربي مجاني ومفتوح المصدر بلمسة مصرية دافية لمتابعة رضاعة، نوم، حفاضات، وزن، وصحة البيبي وحديثي الولادة." />
+  <meta name="theme-color" content="#FBF8F3" id="metaThemeColor" />
+  <title>نونو | رفيقك اليومي مع البيبي</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="26" height="26" fill="none">
+            <circle cx="18" cy="18" r="16" fill="currentColor" opacity="0.14"/>
+            <path d="M18 9c-4.97 0-9 3.8-9 8.5 0 2.7 1.32 5.1 3.38 6.66.44 1.8 1.9 3.24 3.82 3.64 1.2.25 2.4.25 3.6 0 1.92-.4 3.38-1.84 3.82-3.64C25.68 22.6 27 20.2 27 17.5 27 12.8 22.97 9 18 9Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M15.5 11.2c.6-1.4 2.1-2.2 3.5-1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="14.5" cy="17.5" r="1.2" fill="currentColor"/>
+            <circle cx="21.5" cy="17.5" r="1.2" fill="currentColor"/>
+            <path d="M15.8 21.3c1.1 1 3.3 1 4.4 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="app-title">نونو <span id="babyNameBadge" class="baby-badge">البيبي</span></h1>
+          <p class="app-subtitle" id="babyAgeText">أهلاً بيكم في أول أيامكم سوا</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="shareSummaryBtn" class="icon-btn" title="ملخص للدكتور (واتساب)" aria-label="مشاركة ملخص اليوم للدكتور">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+            <polyline points="16 6 12 2 8 6"/>
+            <line x1="12" y1="2" x2="12" y2="15"/>
+          </svg>
+        </button>
+        <button id="nightModeToggle" class="icon-btn" title="وضع الليل للرضاعة" aria-label="تبديل وضع الليل">
+          <svg id="moonIcon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg id="sunIcon" class="hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Desktop Tabs -->
+    <nav class="desktop-nav" aria-label="التنقل الرئيسي">
+      <button class="nav-tab active" data-view="home">الرئيسية</button>
+      <button class="nav-tab" data-view="timeline">السجل</button>
+      <button class="nav-tab" data-view="growth">النمو والصحة</button>
+      <button class="nav-tab" data-view="tips">نصايح</button>
+      <button class="nav-tab" data-view="settings">الإعدادات</button>
+    </nav>
+
+    <main class="app-main">
+      <!-- HOME VIEW -->
+      <section id="view-home" class="view active" aria-label="الشاشة الرئيسية">
+        <!-- Greeting & Next Hint -->
+        <div class="greeting-banner">
+          <div>
+            <p class="greeting-lead" id="greetingMessage">صباح الفل يا مامي 🌸</p>
+            <p class="greeting-sub" id="lastFeedHint">لسه مسجلناش أول رضعة النهاردة — ابدئي من الزرار اللي تحت.</p>
+          </div>
+          <div class="since-chip" id="sinceLastFeedChip">
+            <span class="since-label">من آخر رضعة</span>
+            <strong class="since-val tabular" id="sinceLastFeedVal">--</strong>
+          </div>
+        </div>
+
+        <!-- Daily Summary Strip -->
+        <div class="summary-strip" aria-label="ملخص اليوم">
+          <div class="stat-card">
+            <span class="stat-icon stat-feed">🍼</span>
+            <div class="stat-info">
+              <strong class="stat-val tabular" id="statFeedsCount">0</strong>
+              <span class="stat-label">رضعة النهاردة</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon stat-time">⏱️</span>
+            <div class="stat-info">
+              <strong class="stat-val tabular" id="statNursingMins">0 د</strong>
+              <span class="stat-label">وقت الرضاعة</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon stat-sleep">😴</span>
+            <div class="stat-info">
+              <strong class="stat-val tabular" id="statSleepHours">0 س</strong>
+              <span class="stat-label">نوم النهاردة</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon stat-diaper">🧷</span>
+            <div class="stat-info">
+              <strong class="stat-val tabular" id="statDiapersCount">0</strong>
+              <span class="stat-label">حفاضة النهاردة</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary Action: Breastfeeding Timer Card -->
+        <div class="card feed-timer-card">
+          <div class="card-head">
+            <div>
+              <h2>مؤقت الرضاعة الطبيعية</h2>
+              <p class="card-hint" id="recommendedSideHint">ابدئي من أي جنب، والمؤقت هيحفظ تلقائي عشان متتلخبطيش المرة الجاية</p>
+            </div>
+            <span class="status-tag" id="feedStatusTag">جاهز</span>
+          </div>
+
+          <div class="timer-display">
+            <div class="timer-clock tabular" id="feedTimerDisplay">00:00</div>
+            <div class="timer-sub-row">
+              <span class="side-counter">يمين: <strong id="rightSideTotal" class="tabular">00:00</strong></span>
+              <span class="dot-sep">•</span>
+              <span class="side-counter">شمال: <strong id="leftSideTotal" class="tabular">00:00</strong></span>
+            </div>
+          </div>
+
+          <div class="breast-buttons">
+            <button id="btnRightBreast" class="breast-btn" type="button">
+              <span class="breast-label">اليمين</span>
+              <span class="breast-state" id="rightBtnState">ابدأ</span>
+            </button>
+            <button id="btnLeftBreast" class="breast-btn" type="button">
+              <span class="breast-label">الشمال</span>
+              <span class="breast-state" id="leftBtnState">ابدأ</span>
+            </button>
+          </div>
+
+          <div class="timer-controls">
+            <button id="btnPauseFeed" class="btn btn-secondary" disabled>إيقاف مؤقت</button>
+            <button id="btnSaveFeed" class="btn btn-primary" disabled>حفظ الرضعة</button>
+            <button id="btnResetFeed" class="btn btn-ghost" disabled>إلغاء</button>
+          </div>
+        </div>
+
+        <!-- Quick Trackers Grid: Bottle, Sleep, Diaper -->
+        <div class="trackers-grid">
+          <!-- Sleep Timer Card -->
+          <div class="card sleep-card">
+            <div class="card-head compact">
+              <h2>النوم</h2>
+              <span class="status-tag sleep" id="sleepStatusTag">صاحي</span>
+            </div>
+            <div class="mini-timer tabular" id="sleepTimerDisplay">00:00:00</div>
+            <p class="card-hint" id="lastSleepHint">مفيش نومة مسجلة لسه</p>
+            <button id="btnToggleSleep" class="btn btn-sleep btn-block">البيبي نام — ابدأ</button>
+          </div>
+
+          <!-- Diaper Quick Log Card -->
+          <div class="card diaper-card">
+            <div class="card-head compact">
+              <h2>الحفاضات</h2>
+              <span class="status-tag diaper" id="diaperTodayBreakdown">0 مبلول • 0 كاكا</span>
+            </div>
+            <div class="diaper-actions">
+              <button class="diaper-btn" data-diaper="wet" type="button">
+                <span class="diaper-emoji">💧</span>
+                <span>مبلولة</span>
+              </button>
+              <button class="diaper-btn" data-diaper="dirty" type="button">
+                <span class="diaper-emoji">💩</span>
+                <span>كاكا</span>
+              </button>
+              <button class="diaper-btn" data-diaper="both" type="button">
+                <span class="diaper-emoji">✨</span>
+                <span>الاتنين</span>
+              </button>
+            </div>
+            <p class="card-hint" id="lastDiaperHint">اضغطي ضغطة واحدة للتسجيل السريع</p>
+          </div>
+        </div>
+
+        <!-- Bottle / Pumping Quick Log -->
+        <div class="card bottle-card">
+          <div class="card-head compact">
+            <h2>ببرونة أو شفط حليب</h2>
+            <span class="card-hint-inline">لو رضعة صناعي أو طبيعي مشفوط</span>
+          </div>
+          <form id="bottleForm" class="bottle-form">
+            <div class="segmented-control" role="group" aria-label="نوع الببرونة">
+              <button type="button" class="seg-btn active" data-btype="formula">صناعي</button>
+              <button type="button" class="seg-btn" data-btype="expressed">طبيعي مشفوط</button>
+              <button type="button" class="seg-btn" data-btype="pump">شفط بس</button>
+            </div>
+            <div class="bottle-input-row">
+              <div class="input-with-unit">
+                <input type="number" id="bottleAmount" min="10" max="350" step="5" value="60" aria-label="الكمية بالملي" required />
+                <span class="unit-label">مل</span>
+              </div>
+              <button type="submit" class="btn btn-primary">سجّل الكمية</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Quick Daily Tip -->
+        <div class="card tip-highlight-card">
+          <div class="tip-badge">نصيحة عالسريع</div>
+          <p id="dailyQuickTip" class="tip-text"></p>
+        </div>
+      </section>
+
+      <!-- TIMELINE VIEW -->
+      <section id="view-timeline" class="view" aria-label="سجل اليوميات">
+        <div class="section-header">
+          <div>
+            <h2>سجل النونو</h2>
+            <p class="section-sub">كل الرضعات والنوم والحفاضات بالترتيب الزمني</p>
+          </div>
+          <div class="filter-row">
+            <select id="timelineDateFilter" class="select-input" aria-label="تصفية حسب اليوم">
+              <option value="today">النهاردة</option>
+              <option value="yesterday">امبارح</option>
+              <option value="all">كل الأيام</option>
+            </select>
+            <select id="timelineTypeFilter" class="select-input" aria-label="تصفية حسب النوع">
+              <option value="all">الكل</option>
+              <option value="breast">رضاعة طبيعي</option>
+              <option value="bottle">ببرونة / شفط</option>
+              <option value="sleep">نوم</option>
+              <option value="diaper">حفاضات</option>
+              <option value="health">صحة وفيتامين</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="timelineContainer" class="timeline-list">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- GROWTH & HEALTH VIEW -->
+      <section id="view-growth" class="view" aria-label="النمو والفيتامينات والصحة">
+        <div class="section-header">
+          <div>
+            <h2>النمو والصحة</h2>
+            <p class="section-sub">تابع الوزن والطول، الفيتامينات اليومية (زي فيدروب)، والحرارة</p>
+          </div>
+        </div>
+
+        <!-- Quick Vitamins / Meds -->
+        <div class="card">
+          <div class="card-head compact">
+            <h2>فيتامينات وأدوية اليوم</h2>
+            <span class="card-hint-inline">ضغطة واحدة لتسجيل المعاد</span>
+          </div>
+          <div class="meds-grid">
+            <button class="med-btn" data-med="فيتامين د (فيدروب - 4 نقط)">
+              <span>☀️</span>
+              <span>فيدروب (فيتامين د)</span>
+            </button>
+            <button class="med-btn" data-med="نقط مغص / غازات">
+              <span>🌿</span>
+              <span>نقط مغص</span>
+            </button>
+            <button class="med-btn" data-med="محلول ملح للأنف">
+              <span>🌬️</span>
+              <span>بخاخ أنف</span>
+            </button>
+            <button class="med-btn" data-med="فيتامين حديد">
+              <span>🩸</span>
+              <span>نقط حديد</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Growth Form -->
+        <div class="card">
+          <h2>تسجيل مقاس أو حرارة</h2>
+          <form id="healthForm" class="health-form">
+            <div class="form-grid">
+              <div class="field">
+                <label for="growthWeight">الوزن (كجم)</label>
+                <input type="number" id="growthWeight" step="0.01" min="0.5" max="25" placeholder="مثال: 3.45" />
+              </div>
+              <div class="field">
+                <label for="growthHeight">الطول (سم)</label>
+                <input type="number" id="growthHeight" step="0.5" min="30" max="120" placeholder="مثال: 51" />
+              </div>
+              <div class="field">
+                <label for="growthHead">محيط الرأس (سم)</label>
+                <input type="number" id="growthHead" step="0.1" min="25" max="60" placeholder="مثال: 35.5" />
+              </div>
+              <div class="field">
+                <label for="growthTemp">الحرارة (°C)</label>
+                <input type="number" id="growthTemp" step="0.1" min="34" max="42" placeholder="مثال: 36.8" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="growthNote">ملاحظة (اختياري)</label>
+              <input type="text" id="growthNote" placeholder="مثال: كشف عند الدكتور، تطعيم الشهرين..." />
+            </div>
+            <button type="submit" class="btn btn-primary">حفظ القياس</button>
+          </form>
+        </div>
+
+        <!-- Latest Measurements -->
+        <div class="card">
+          <h2>آخر قراءات مسجلة</h2>
+          <div id="latestGrowthList" class="growth-history">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- TIPS VIEW -->
+      <section id="view-tips" class="view" aria-label="نصايح للأهل الجداد">
+        <div class="section-header">
+          <div>
+            <h2>نصايح من القلب للأهل الجداد</h2>
+            <p class="section-sub">كلام عملي وبسيط بالمصري عشان تطمئنوا في أول رحلتكم</p>
+          </div>
+        </div>
+
+        <div class="tips-filter-bar" id="tipsCategoryBar">
+          <button class="chip active" data-tipcat="all">الكل</button>
+          <button class="chip" data-tipcat="feeding">الرضاعة</button>
+          <button class="chip" data-tipcat="sleep">النوم</button>
+          <button class="chip" data-tipcat="diaper">الحفاضات والمغص</button>
+          <button class="chip" data-tipcat="parents">للمامي والبابي</button>
+          <button class="chip" data-tipcat="safety">إمتى للدكتور؟</button>
+        </div>
+
+        <div id="tipsGrid" class="tips-grid">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- SETTINGS VIEW -->
+      <section id="view-settings" class="view" aria-label="الإعدادات والنسخ الاحتياطي">
+        <div class="section-header">
+          <div>
+            <h2>إعدادات البيبي والبيانات</h2>
+            <p class="section-sub">كل بياناتك محفوظة على جهازك بس — مفيش أي سيرفرات ولا تسجيل دخول</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>بيانات النونو</h2>
+          <form id="profileForm" class="settings-form">
+            <div class="form-grid">
+              <div class="field">
+                <label for="babyNameInput">اسم البيبي (أو الدلع)</label>
+                <input type="text" id="babyNameInput" placeholder="مثال: زين، ليان، توتي..." />
+              </div>
+              <div class="field">
+                <label for="babyDobInput">تاريخ الميلاد</label>
+                <input type="date" id="babyDobInput" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="feedReminderHours">تنبيه تقريبي بعد كام ساعة من آخر رضعة؟</label>
+              <select id="feedReminderHours" class="select-input">
+                <option value="2">كل ساعتين (حديث الولادة)</option>
+                <option value="2.5">كل ساعتين ونص</option>
+                <option value="3" selected>كل 3 ساعات</option>
+                <option value="4">كل 4 ساعات</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary">حفظ البيانات</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>نسخة احتياطية واسترجاع</h2>
+          <p class="card-hint">عشان تطمئن، تقدر تنزل نسخة من سجل البيبي كملف JSON في أي وقت، أو ترفعها على موبايل تاني.</p>
+          <div class="backup-actions">
+            <button id="exportJsonBtn" class="btn btn-secondary">تحميل نسخة احتياطية</button>
+            <label class="btn btn-secondary file-label">
+              استرجاع من ملف
+              <input type="file" id="importJsonInput" accept=".json" hidden />
+            </label>
+            <button id="loadDemoDataBtn" class="btn btn-ghost">إضافة بيانات تجريبية</button>
+          </div>
+        </div>
+
+        <div class="card danger-zone">
+          <h2>مسح البيانات</h2>
+          <p class="card-hint">هيتم مسح كل السجلات من المتصفح ده نهائياً.</p>
+          <button id="clearAllDataBtn" class="btn btn-danger">مسح كل البيانات</button>
+        </div>
+
+        <footer class="app-footer">
+          <p><strong>نونو</strong> مشروع مفتوح المصدر برخصة MIT — معمول بحب لكل أم وأب جداد في مصر والعالم العربي.</p>
+          <p class="disclaimer">ملاحظة مهمة: التطبيق أداة متابعة يومية فقط ومش بديل أبداً عن استشارة طبيب الأطفال.</p>
+        </footer>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="التنقل السفلي">
+      <button class="bottom-tab active" data-view="home">
+        <span class="bt-icon">🏠</span>
+        <span>الرئيسية</span>
+      </button>
+      <button class="bottom-tab" data-view="timeline">
+        <span class="bt-icon">📋</span>
+        <span>السجل</span>
+      </button>
+      <button class="bottom-tab" data-view="growth">
+        <span class="bt-icon">📈</span>
+        <span>الصحة</span>
+      </button>
+      <button class="bottom-tab" data-view="tips">
+        <span class="bt-icon">💡</span>
+        <span>نصايح</span>
+      </button>
+      <button class="bottom-tab" data-view="settings">
+        <span class="bt-icon">⚙️</span>
+        <span>الإعدادات</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Summary Share Modal -->
+  <div id="shareModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="shareModalTitle">ملخص اليوم للدكتور</h3>
+        <button id="closeShareModal" class="icon-btn" aria-label="إغلاق">✕</button>
+      </div>
+      <p class="card-hint">انسخ الرسالة دي وابعتها للدكتور أو لبابا/ماما على واتساب:</p>
+      <textarea id="shareSummaryText" class="summary-textarea" readonly rows="10"></textarea>
+      <div class="modal-actions">
+        <button id="copySummaryBtn" class="btn btn-primary">نسخ الملخص</button>
+        <button id="closeShareModalBtn" class="btn btn-secondary">تمام</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
